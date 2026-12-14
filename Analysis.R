@@ -2,13 +2,13 @@
 
 library(tidyverse)
 
-#-- Load and Inspect Data--
+#Load and Inspect Data
 sales <- read_csv("Sales_Product_Details.csv")
 glimpse(sales)
 
 cat("Missing values in dataset:", sum(is.na(sales)), "\n") #check any missing values in the dataset
 
-#keep only the two groups being compared
+#Keep only the two groups being compared
 gender_sales <- sales %>%
   filter(Product_Category %in% c("Menswear", "Womenswear"))
 
@@ -25,7 +25,7 @@ desc <- gender_sales %>%
   )
 print(desc)
 
-#boxplot starts here ploting grpah 
+#Boxplot starts here ploting grpah 
 p_box <- ggplot(gender_sales, aes(x = Product_Category, y = Unit_Price,
                                   fill = Product_Category)) +
   geom_boxplot(alpha = 0.7, width = 0.5)
@@ -74,23 +74,23 @@ p_hist <- ggplot(gender_sales, aes(x = Unit_Price)) +
 print(p_hist)
 ggsave("histogram_unit_price.png", p_hist, width = 7.5, height = 4.2, dpi = 300)
 
-# ---- 6. Check the test assumptions ------------------------------------------
+#Check the test assumptions
 men   <- gender_sales %>% filter(Product_Category == "Menswear")   %>% pull(Unit_Price)
 women <- gender_sales %>% filter(Product_Category == "Womenswear") %>% pull(Unit_Price)
 
 shapiro.test(men)
 shapiro.test(women)
 
-# ---- 7. Hypothesis test -----------------------------------------------------
+#Hypothesis test
 result <- t.test(Unit_Price ~ Product_Category, data = gender_sales,
                  alternative = "two.sided", conf.level = 0.95)
 print(result)
 
-# ---- 8. Effect size (Cohen's d) ---------------------------------------------
+#Effect size (Cohen's d)
 pooled_sd <- sqrt((var(men) + var(women)) / 2)
 cat("Cohen's d =", round((mean(men) - mean(women)) / pooled_sd, 2), "\n")
 
-# ---- 9. Decision ------------------------------------------------------------
+#Decision
 alpha <- 0.05
 if (result$p.value < alpha) {
   cat("p <", alpha, ": reject H0\n")
