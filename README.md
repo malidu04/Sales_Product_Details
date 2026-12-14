@@ -60,6 +60,4 @@ The analysis was carried out using tidyverse and base R.
 - G Ekanayake – 25036712
 - Shanilka Fernando – 25027905
 - Emdadul Haque Shaki – 24123997
-- G Ekanayake – 25036712
-- Shanilka Fernando – 25027905
-- Emdadul Haque Shaki – 24123997
+
