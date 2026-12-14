@@ -10,7 +10,7 @@ cat("Missing values in dataset:", sum(is.na(sales)), "\n") #check any missing va
 
 #keep only the two groups being compared
 gender_sales <- sales %>%
-  filter(Product_Category %n% c("Menswear", "Womenswear"))
+  filter(Product_Category %in% c("Menswear", "Womenswear"))
 
 #Descriptive statistics for each group
 desc <- gender_sales %>%
