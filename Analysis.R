@@ -46,3 +46,5 @@ p_box <- ggplot(gender_sales, aes(x = Product_Category, y = Unit_Price,
   theme_minimal(base_size = 12)
 
 print(p_box)
+
+ggsave("boxplot_unit_price.png", p_box, width = 6.5, height = 4.2, dpi = 300)
