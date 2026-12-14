@@ -24,3 +24,8 @@ desc <- gender_sales %>%
     max = max(Unit_Price)
   )
 print(desc)
+
+#boxplot starts here
+p_box <- ggplot(gender_sales, aes(x = Product_Category, y = Unit_Price,
+                                  fill = Product_Category)) +
+  geom_boxplot(alpha = 0.7, width = 0.5)
