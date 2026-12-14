@@ -64,3 +64,11 @@ print(result)
 # ---- 8. Effect size (Cohen's d) ---------------------------------------------
 pooled_sd <- sqrt((var(men) + var(women)) / 2)
 cat("Cohen's d =", round((mean(men) - mean(women)) / pooled_sd, 2), "\n")
+
+# ---- 9. Decision ------------------------------------------------------------
+alpha <- 0.05
+if (result$p.value < alpha) {
+  cat("p <", alpha, ": reject H0\n")
+} else {
+  cat("p >=", alpha, ": fail to reject H0\n")
+}
