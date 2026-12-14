@@ -48,3 +48,10 @@ p_box <- ggplot(gender_sales, aes(x = Product_Category, y = Unit_Price,
 print(p_box)
 
 ggsave("boxplot_unit_price.png", p_box, width = 6.5, height = 4.2, dpi = 300)
+
+# ---- 6. Check the test assumptions ------------------------------------------
+men   <- gender_sales %>% filter(Product_Category == "Menswear")   %>% pull(Unit_Price)
+women <- gender_sales %>% filter(Product_Category == "Womenswear") %>% pull(Unit_Price)
+
+shapiro.test(men)
+shapiro.test(women)
