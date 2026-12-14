@@ -49,6 +49,31 @@ print(p_box)
 
 ggsave("boxplot_unit_price.png", p_box, width = 6.5, height = 4.2, dpi = 300)
 
+#Supplementary plot: histograms with normal curve overlay
+curve_data <- gender_sales %>%
+  group_by(Product_Category) %>%
+  summarise(mu = mean(Unit_Price), s = sd(Unit_Price), .groups = "drop") %>%
+  crossing(Unit_Price = seq(0, 70, length.out = 200)) %>%
+  mutate(density = dnorm(Unit_Price, mu, s))
+
+p_hist <- ggplot(gender_sales, aes(x = Unit_Price)) +
+  geom_histogram(aes(y = after_stat(density), fill = Product_Category),
+                 binwidth = 5, boundary = 0, colour = "white", alpha = 0.7) +
+  geom_line(data = curve_data, aes(y = density), colour = "black") +
+  facet_wrap(~ Product_Category) +
+  scale_x_continuous(limits = c(0, 70), breaks = seq(0, 70, 10)) +
+  scale_y_continuous(limits = c(0, 0.08)) +
+  labs(
+    title = "Distribution of unit price by category with normal curve",
+    x = "Unit price (GBP)",
+    y = "Density",
+    fill = "Category"
+  ) +
+  theme_minimal(base_size = 12)
+
+print(p_hist)
+ggsave("histogram_unit_price.png", p_hist, width = 7.5, height = 4.2, dpi = 300)
+
 # ---- 6. Check the test assumptions ------------------------------------------
 men   <- gender_sales %>% filter(Product_Category == "Menswear")   %>% pull(Unit_Price)
 women <- gender_sales %>% filter(Product_Category == "Womenswear") %>% pull(Unit_Price)
