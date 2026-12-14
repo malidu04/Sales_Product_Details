@@ -60,3 +60,7 @@ shapiro.test(women)
 result <- t.test(Unit_Price ~ Product_Category, data = gender_sales,
                  alternative = "two.sided", conf.level = 0.95)
 print(result)
+
+# ---- 8. Effect size (Cohen's d) ---------------------------------------------
+pooled_sd <- sqrt((var(men) + var(women)) / 2)
+cat("Cohen's d =", round((mean(men) - mean(women)) / pooled_sd, 2), "\n")
