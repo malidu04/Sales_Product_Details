@@ -55,3 +55,8 @@ women <- gender_sales %>% filter(Product_Category == "Womenswear") %>% pull(Unit
 
 shapiro.test(men)
 shapiro.test(women)
+
+# ---- 7. Hypothesis test -----------------------------------------------------
+result <- t.test(Unit_Price ~ Product_Category, data = gender_sales,
+                 alternative = "two.sided", conf.level = 0.95)
+print(result)
