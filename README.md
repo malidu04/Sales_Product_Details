@@ -21,33 +21,45 @@ Is there a statistically significant difference in the mean unit price between M
 
 ## Analysis Overview
 
-Analysis was carried out using tidyverse and base R.
+The analysis was carried out using tidyverse and base R.
 
 **Visualisations**
-- Boxplot of unit price for Menswear and Womenswear
-- Histogram showing the distribution of unit price by product category
+- Boxplot of unit price for Menswear and Womenswear (with group means shown)
+- Faceted histogram of unit price with normal density curves
 
-**Statistical Test**
+**Statistical Analysis**
+- Shapiro-Wilk normality tests
 - Independent samples t-test
-- Mann-Whitney U test (used as a check)
-- Result: t-test p-value = 0.0795. The null hypothesis is not rejected at the 5% significance level.
+- Cohen’s d effect size
+- Result: t-test p-value ≈ 0.0795. The null hypothesis is not rejected at the 5% significance level.
 
 ## How to Run the Analysis
 
 1. Place `Sales_Product_Details.csv` and `Analysis.R` in the same folder.
 2. Open `Analysis.R` in R, RStudio or Google Colab (R runtime).
 3. Run the script.
-4. The script produces summary statistics, the two plots, normality tests and the results of the t-test and Mann-Whitney test.
+4. The script produces:
+   - Summary statistics
+   - Boxplot and histogram
+   - Normality tests
+   - t-test results
+   - Cohen’s d
+   - Final decision
 
 ## Repository Contents
 
 - `Sales_Product_Details.csv` – dataset
 - `Analysis.R` – full analysis script
+- `boxplot_unit_price.png` – main boxplot
+- `histogram_unit_price.png` – supplementary histogram
 - `README.md` – project information
 
 ## Group Members
 
 - Malindu Pahasara – 25039002
+- G Ekanayake – 25036712
+- Shanilka Fernando – 25027905
+- Emdadul Haque Shaki – 24123997
 - G Ekanayake – 25036712
 - Shanilka Fernando – 25027905
 - Emdadul Haque Shaki – 24123997
