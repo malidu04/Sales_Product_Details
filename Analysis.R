@@ -29,3 +29,20 @@ print(desc)
 p_box <- ggplot(gender_sales, aes(x = Product_Category, y = Unit_Price,
                                   fill = Product_Category)) +
   geom_boxplot(alpha = 0.7, width = 0.5)
+
+#Main plot: boxplot of unit price by category 
+p_box <- ggplot(gender_sales, aes(x = Product_Category, y = Unit_Price,
+                                  fill = Product_Category)) +
+  geom_boxplot(alpha = 0.7, width = 0.5) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3, fill = "white") +
+  scale_y_continuous(limits = c(0, 65), breaks = seq(0, 60, 10)) +
+  labs(
+    title = "Unit price of Menswear and Womenswear items",
+    subtitle = "Diamond = group mean; n = 13 items per category",
+    x = "Product category",
+    y = "Unit price (GBP)",
+    fill = "Category"
+  ) +
+  theme_minimal(base_size = 12)
+
+print(p_box)
