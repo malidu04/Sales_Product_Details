@@ -6,7 +6,7 @@ library(tidyverse)
 sales <- read_csv("Sales_Product_Details.csv")
 glimpse(sales)
 
-cat("Missing values in dataset:", sum(is.na(sales)), "\n") //check any missing values in the dataset
+cat("Missing values in dataset:", sum(is.na(sales)), "\n") #check any missing values in the dataset
 
 #keep only the two groups being compared
 gender_sales <- sales %>%
