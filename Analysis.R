@@ -10,3 +10,15 @@ cat("Missing values in dataset:", sum(is.na(sales)), "\n")
 
 gender_sales <- sales %>%
   filter(Product_Category %n% c("Menswear", "Womenswear"))
+
+desc <- gender_sales %>%
+  group_by(Product_Category) %>%
+  summarise(
+    n = n(),
+    mean = mean(Unit_Price),
+    median = median(Unit_Price),
+    sd = sd(Unit_Price),
+    min = min(Unit_Price),  
+    max = max(Unit_Price)
+  )
+print(desc)
